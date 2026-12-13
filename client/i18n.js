@@ -2716,7 +2716,15 @@ const EXTRA_LOCALIZED = {
     pulseRespectNotAlways: 'हमेशा नहीं',
     pulseSkip: 'छोड़ें',
     buddyHowDoing: '{name} का काम कैसा चल रहा है?',
-    letHrKnowBtn: 'HR को बताएं'
+    letHrKnowBtn: 'HR को बताएं',
+    coachOnboarding: 'यह टाइल वेतन से पहले आपका कमरा, शिफ्ट और वेतन दिखाती है, और यह आपके फोन पर सेव रहती है।',
+    coachSpeaker: 'इसे सुनने के लिए स्पीकर पर टैप करें। आपको इसे पढ़ना ज़रूरी नहीं है।',
+    coachBuddy: 'आपका साइट बडी आपकी भाषा बोलता है। अगर काम उम्मीद के मुताबिक न हो तो उन्हें कॉल करें।',
+    coachPulse: 'वेतन के आस-पास इसमें एक मिनट लगता है। सब ठीक है पर टैप करें, या कुछ गलत हो तो बडी से बात करें।',
+    coachSync: 'यह दिखाता है कि इंटरनेट न होने पर भी आपका काम सेव है।',
+    coachNext: 'आगे',
+    coachSkip: 'छोड़ें',
+    coachDone: 'हो गया'
   },
   mr: {
     logout: 'साइन आउट',
@@ -2835,7 +2843,15 @@ for (const loc of SUPPORTED_LOCALES) {
     letHrKnowBtn: STRINGS.en.letHrKnowBtn,
     needHelpSub: STRINGS.en.needHelpSub,
     tilePulseSub: STRINGS.en.tilePulseSub,
-    logout: STRINGS.en.logout
+    logout: STRINGS.en.logout,
+    coachOnboarding: STRINGS.en.coachOnboarding,
+    coachSpeaker: STRINGS.en.coachSpeaker,
+    coachBuddy: STRINGS.en.coachBuddy,
+    coachPulse: STRINGS.en.coachPulse,
+    coachSync: STRINGS.en.coachSync,
+    coachNext: STRINGS.en.coachNext,
+    coachSkip: STRINGS.en.coachSkip,
+    coachDone: STRINGS.en.coachDone
   }, EXTRA_LOCALIZED[loc.tag] || {});
 }
 
