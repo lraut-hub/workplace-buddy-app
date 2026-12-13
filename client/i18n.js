@@ -148,6 +148,7 @@ export const STRINGS = {
     coachNext: 'Next',
     coachSkip: 'Skip',
     coachDone: 'Done',
+    sendBtn: 'Send',
     pulseRespectQ: 'Do people at the site treat you with respect?',
     pulseRespectYes: 'Yes',
     pulseRespectNotAlways: 'Not always',
@@ -2724,7 +2725,8 @@ const EXTRA_LOCALIZED = {
     coachSync: 'यह दिखाता है कि इंटरनेट न होने पर भी आपका काम सेव है।',
     coachNext: 'आगे',
     coachSkip: 'छोड़ें',
-    coachDone: 'हो गया'
+    coachDone: 'हो गया',
+    sendBtn: 'भेजें'
   },
   mr: {
     logout: 'साइन आउट',
@@ -2851,7 +2853,8 @@ for (const loc of SUPPORTED_LOCALES) {
     coachSync: STRINGS.en.coachSync,
     coachNext: STRINGS.en.coachNext,
     coachSkip: STRINGS.en.coachSkip,
-    coachDone: STRINGS.en.coachDone
+    coachDone: STRINGS.en.coachDone,
+    sendBtn: STRINGS.en.sendBtn
   }, EXTRA_LOCALIZED[loc.tag] || {});
 }
 

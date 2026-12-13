@@ -43,6 +43,7 @@ const state = {
   pulseCategory: null,
   pulseFollowUpTarget: null, // { worker_id, author_role, milestone }
   showAvatarMenu: false,
+  isCheckingConnectivity: false,
   showDebugMenu: false,
   showSyncNote: false,
   coachStep: 0,
@@ -316,11 +317,11 @@ function isGuideStale(isoStr) {
 
 // Rule 2: Sync Globe SVG (rotating while syncing, static blue when synced, grey with slash when offline)
 function getSyncGlobeState() {
+  if (state.isCheckingConnectivity || state.isSyncing || (!offlineStore.isAirplaneMode() && offlineStore.getPendingCount() > 0)) {
+    return { cls: 'syncing', note: t(state.lang, 'syncNoteSyncing') };
+  }
   if (offlineStore.isAirplaneMode()) {
     return { cls: 'offline', note: t(state.lang, 'syncNoteOffline') };
-  }
-  if (state.isSyncing || offlineStore.getPendingCount() > 0) {
-    return { cls: 'syncing', note: t(state.lang, 'syncNoteSyncing') };
   }
   return { cls: 'synced', note: t(state.lang, 'syncNoteSaved') };
 }
@@ -331,23 +332,14 @@ function speakerIconSvg() {
 
 function renderSyncGlobeButton() {
   const gs = getSyncGlobeState();
-  const svg = gs.cls === 'offline'
-    ? `<svg class="sync-globe-svg offline" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-         <circle cx="12" cy="12" r="9"/>
-         <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
-         <line x1="3" y1="3" x2="21" y2="21" stroke="#f87171" stroke-width="2.4"/>
-       </svg>`
-    : gs.cls === 'syncing'
-      ? `<svg class="sync-globe-svg syncing" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-           <path d="M21 12a9 9 0 0 0-15.5-6.3L3 8"/>
-           <path d="M3 3v5h5"/>
-           <path d="M3 12a9 9 0 0 0 15.5 6.3L21 16"/>
-           <path d="M16 16h5v5"/>
-         </svg>`
-      : `<svg class="sync-globe-svg synced" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-           <circle cx="12" cy="12" r="9"/>
-           <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
-         </svg>`;
+  const slash = gs.cls === 'offline'
+    ? '<line x1="3" y1="3" x2="21" y2="21" stroke="currentColor" stroke-width="2.4"/>'
+    : '';
+  const svg = `<svg class="sync-globe-svg ${gs.cls}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+    <circle cx="12" cy="12" r="9"/>
+    <path d="M3.6 9h16.8M3.6 15h16.8M12 3a14.5 14.5 0 0 1 0 18M12 3a14.5 14.5 0 0 0 0 18"/>
+    ${slash}
+  </svg>`;
 
   return `<button class="sync-globe-btn" id="syncGlobeBtn" data-coach="sync" aria-label="${gs.note}">${svg}</button>`;
 }
@@ -392,14 +384,13 @@ function renderAuthView() {
       </div>
       ${state.showSyncNote ? `<div class="muted" style="text-align:right;margin:-10px 0 12px 0;">${getSyncGlobeState().note}</div>` : ''}
 
-      <div class="card">
-        <div style="display:flex;flex-direction:column;gap:10px;">
-          <button class="btn ${state.activeEntryAction === 'new_reg' ? 'btn-selected' : 'btn-neutral'} btn-block" id="newRegBtn">${t(state.lang, 'newRegistrationBtn')}</button>
-          <button class="btn ${state.activeEntryAction === 'login' ? 'btn-selected' : 'btn-neutral'} btn-block" id="toggleLoginBtn">${t(state.lang, 'logInBtn')}</button>
-        </div>
+      <div class="entry-actions">
+        <button class="btn ${state.activeEntryAction === 'new_reg' ? 'btn-selected' : 'btn-neutral'} btn-block" id="newRegBtn">${t(state.lang, 'newRegistrationBtn')}</button>
+        <button class="btn ${state.activeEntryAction === 'login' ? 'btn-selected' : 'btn-neutral'} btn-block" id="toggleLoginBtn">${t(state.lang, 'logInBtn')}</button>
+      </div>
 
-        ${state.loginExpanded ? `
-          <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);">
+      ${state.loginExpanded ? `
+        <div class="card" style="margin-top:14px;">
             <p class="muted" style="margin-top:0;">Demo: Worker <code>9876543210</code> (PIN <code>1234</code>) · Buddy <code>9876500001</code> (PIN <code>1111</code>)</p>
             ${state.authStep === 'phone' ? `
               <div class="field">
@@ -436,9 +427,8 @@ function renderAuthView() {
               </div>
               <button class="btn btn-selected btn-block" id="doPinLoginBtn">${t(state.lang, 'loginPin')}</button>
             ` : ''}
-          </div>
-        ` : ''}
-      </div>
+        </div>
+      ` : ''}
     </div>
   `;
 }
@@ -1225,7 +1215,7 @@ function renderPulseView() {
                 <button type="button" class="category-chip ${state.pulseCategory === c.key ? 'active' : ''}" data-pulse-cat="${c.key}">${c.label}</button>
               `).join('')}
             </div>
-            <button type="button" class="btn btn-primary btn-block" id="confirmTalkBuddyBtn">${t(state.lang, 'needHelpBtn')}</button>
+            <button type="button" class="btn btn-primary btn-block" id="confirmTalkBuddyBtn">${t(state.lang, 'sendBtn')}</button>
           </div>
         ` : ''}
 
@@ -1706,10 +1696,27 @@ function attachEvents() {
     render();
   });
 
-  // Sync Globe tap shows short note only ("All saved", "Syncing", "No internet, your work is saved")
-  document.getElementById('syncGlobeBtn')?.addEventListener('click', () => {
-    showBriefSyncNote();
+  // Sync Globe tap spins while checking live connectivity, then settles into blue (online) or grey with slash (offline)
+  document.getElementById('syncGlobeBtn')?.addEventListener('click', async () => {
+    if (state.isCheckingConnectivity) return;
+    state.isCheckingConnectivity = true;
     render();
+    const minSpin = new Promise((r) => setTimeout(r, 550));
+    try {
+      const ctrl = new AbortController();
+      const timer = setTimeout(() => ctrl.abort(), 3500);
+      const res = await fetch('/api/bootstrap', { cache: 'no-store', signal: ctrl.signal });
+      clearTimeout(timer);
+      offlineStore.setAirplaneMode(!res.ok);
+      if (res.ok && state.session) await syncAll();
+    } catch {
+      offlineStore.setAirplaneMode(true);
+    } finally {
+      await minSpin;
+      state.isCheckingConnectivity = false;
+      showBriefSyncNote();
+      render();
+    }
   });
 
   document.getElementById('logoutBtn')?.addEventListener('click', () => endCandidateSession('Logout'));
