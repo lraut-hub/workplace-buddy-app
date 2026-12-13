@@ -382,7 +382,7 @@ function renderAuthView() {
           ${renderSyncGlobeButton()}
         </div>
       </div>
-      ${state.showSyncNote ? `<div class="muted" style="text-align:right;margin:-10px 0 12px 0;">${getSyncGlobeState().note}</div>` : ''}
+      ${state.showSyncNote ? `<div class="muted" style="text-align:center;margin:-10px 0 12px 0;">${getSyncGlobeState().note}</div>` : ''}
 
       <div class="entry-actions">
         <button class="btn ${state.activeEntryAction === 'new_reg' ? 'btn-selected' : 'btn-neutral'} btn-block" id="newRegBtn">${t(state.lang, 'newRegistrationBtn')}</button>
@@ -881,7 +881,7 @@ function renderGuideView() {
   ];
 
   return `
-    <div class="container">
+    <div class="container guide-onboarding-view">
       ${renderInnerHeader(t(state.lang, 'guideTitle'))}
       <div class="muted" style="margin:-8px 0 12px 0;">${guide?.site_name || w?.site_id}</div>
 
@@ -1597,7 +1597,7 @@ function render() {
   }
 
   root.innerHTML = `
-    <div class="app-shell ${state.mode === 'hr' ? 'wide-hr' : ''}">
+    <div class="app-shell ${state.mode === 'hr' ? 'wide-hr' : ''} ${state.session ? 'logged-in' : ''}">
       ${state.errorMsg ? `<div class="container" style="padding-bottom:0;"><div class="alert-error">${state.errorMsg}</div></div>` : ''}
       ${state.statusMsg ? `<div class="container" style="padding-bottom:0;"><div class="alert-success">${state.statusMsg}</div></div>` : ''}
       ${body}

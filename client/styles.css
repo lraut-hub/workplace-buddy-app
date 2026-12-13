@@ -469,14 +469,16 @@ body {
 .btn-selected { background: var(--emerald); color: var(--emerald-dark); border: 1px solid var(--emerald); }
 .entry-brand-header {
   display: flex;
+  flex-direction: column;
   align-items: center;
-  justify-content: space-between;
-  flex-wrap: wrap;
-  gap: 10px;
-  margin-bottom: 18px;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  margin-bottom: 20px;
 }
 .entry-brand-header .header-actions {
-  gap: 8px;
+  justify-content: center;
+  gap: 10px;
   max-width: 100%;
   flex-shrink: 1;
 }
@@ -863,3 +865,92 @@ th { color: var(--muted); font-weight: 700; }
 }
 .coach-card p { margin: 0 0 12px 0; font-size: 0.98rem; line-height: 1.4; }
 .coach-actions { display: flex; justify-content: flex-end; gap: 8px; }
+
+/* Logged-in UI Theme: Light Cobalt Blue background + Light Yellow tiles/secondary buttons + Cobalt Blue primary actions */
+body:has(.app-shell.logged-in) {
+  background: #EBF3FE;
+}
+.app-shell.logged-in {
+  background: #EBF3FE;
+  border-left-color: #D6E6FC;
+  border-right-color: #D6E6FC;
+}
+.app-shell.logged-in .tile {
+  background: #FEF9C3;
+  color: #1E1E1E;
+}
+.app-shell.logged-in .tile.tile-featured {
+  background: #FEF08A;
+}
+.app-shell.logged-in .avatar-btn {
+  background: #DBEAFE;
+  border: 1.5px solid #0047AB;
+  color: #0047AB;
+}
+.app-shell.logged-in .btn-neutral,
+.app-shell.logged-in .btn-outline,
+.app-shell.logged-in .icon-btn,
+.app-shell.logged-in .sync-globe-btn,
+.app-shell.logged-in .btn-audio {
+  background: #FEF9C3;
+  color: #1E1E1E;
+  border: 1.5px solid #EAB308;
+}
+.app-shell.logged-in .btn-audio {
+  color: #0047AB;
+}
+.app-shell.logged-in .btn-primary,
+.app-shell.logged-in .btn-success,
+.app-shell.logged-in .btn-selected {
+  background: #BFDBFE;
+  color: #003580;
+  border: 1.5px solid #60A5FA;
+}
+.app-shell.logged-in .category-chip {
+  background: #DBEAFE;
+  color: #003580;
+  border: 1.5px solid #60A5FA;
+}
+.app-shell.logged-in .category-chip.active {
+  background: #BFDBFE;
+  color: #00265C;
+  border: 1.5px solid #0047AB;
+}
+
+/* Preserve onboarding action buttons as-is */
+.app-shell.logged-in .guide-onboarding-view .btn-primary,
+.app-shell.logged-in .guide-onboarding-view .btn-success,
+.app-shell.logged-in .guide-onboarding-view .btn-selected,
+.app-shell.logged-in #guideSheetBackdrop .btn-primary,
+.app-shell.logged-in #guideSheetBackdrop .btn-success,
+.app-shell.logged-in #guideSheetBackdrop .btn-selected,
+.app-shell.logged-in #intakeSheetBackdrop .btn-primary,
+.app-shell.logged-in #intakeSheetBackdrop .btn-success,
+.app-shell.logged-in #intakeSheetBackdrop .btn-selected {
+  background: var(--emerald);
+  color: var(--emerald-dark);
+}
+.app-shell.logged-in .guide-onboarding-view .btn-neutral,
+.app-shell.logged-in .guide-onboarding-view .btn-outline,
+.app-shell.logged-in #guideSheetBackdrop .btn-neutral,
+.app-shell.logged-in #guideSheetBackdrop .btn-outline,
+.app-shell.logged-in #intakeSheetBackdrop .btn-neutral,
+.app-shell.logged-in #intakeSheetBackdrop .btn-outline {
+  background: var(--surface-elevated);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.app-shell.logged-in .guide-onboarding-view .icon-btn,
+.app-shell.logged-in #guideSheetBackdrop .icon-btn,
+.app-shell.logged-in #intakeSheetBackdrop .icon-btn {
+  background: var(--surface);
+  color: var(--text);
+  border: 1px solid var(--border);
+}
+.app-shell.logged-in .guide-onboarding-view .btn-audio,
+.app-shell.logged-in #guideSheetBackdrop .btn-audio,
+.app-shell.logged-in #intakeSheetBackdrop .btn-audio {
+  background: var(--surface-elevated);
+  color: var(--emerald);
+  border: 1px solid var(--emerald-border);
+}
