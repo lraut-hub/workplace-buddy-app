@@ -1,0 +1,14 @@
+{
+  "name": "workplace-buddy-app",
+  "version": "1.0.0",
+  "description": "Offline-first Reality Clarity + Asynchronous Buddy Support App (Bucket 1)",
+  "type": "module",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "seed": "node server/seed.mjs",
+    "test": "node --test tests/*.test.mjs"
+  }
+}
